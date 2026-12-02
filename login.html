@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - TheDream</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <a href="index.html" class="auth-back"><ion-icon name="arrow-back-outline"></ion-icon> Back to Home</a>
+  <main class="auth-page">
+    <div class="auth-card">
+      <a href="index.html" class="auth-brand"><ion-icon name="home-outline"></ion-icon> TheDream</a>
+      <p class="auth-subtitle">Find your dream home today</p>
+      <h2 class="h2">Welcome Back</h2>
+      <p class="auth-subtitle">Login to continue</p>
+      <div class="auth-message" id="auth-message"></div>
+      <form id="login-form" novalidate>
+        <div class="auth-field">
+          <label for="email" class="input-label">Email Address</label>
+          <ion-icon name="mail-outline"></ion-icon>
+          <input type="email" id="email" class="input-field" placeholder="you@example.com" required />
+        </div>
+        <div class="auth-field">
+          <label for="password" class="input-label">Password</label>
+          <ion-icon name="lock-closed-outline"></ion-icon>
+          <input type="password" id="password" class="input-field" placeholder="Enter your password" required />
+        </div>
+        <div class="auth-row">
+          <label><input type="checkbox" id="remember" /> Remember me</label>
+          <a href="#">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Login <ion-icon name="log-in-outline"></ion-icon></button>
+      </form>
+      <div class="auth-divider">OR</div>
+      <p class="auth-switch">Don't have an account? <a href="signup.html">Create one</a></p>
+    </div>
+  </main>
+  <script type="module" src="js/auth.js" defer></script>
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</body>
+</html>

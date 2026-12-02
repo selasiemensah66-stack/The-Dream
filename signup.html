@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up - TheDream</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <a href="index.html" class="auth-back"><ion-icon name="arrow-back-outline"></ion-icon> Back to Home</a>
+  <main class="auth-page">
+    <div class="auth-card">
+      <a href="index.html" class="auth-brand"><ion-icon name="home-outline"></ion-icon> TheDream</a>
+      <p class="auth-subtitle">Create your free account</p>
+      <h2 class="h2">Sign Up</h2>
+      <p class="auth-subtitle">Join thousands finding their dream home</p>
+      <div class="auth-message" id="auth-message"></div>
+      <form id="signup-form" novalidate>
+        <div class="auth-field">
+          <label for="name" class="input-label">Full Name</label>
+          <ion-icon name="person-outline"></ion-icon>
+          <input type="text" id="name" class="input-field" placeholder="John Doe" required />
+        </div>
+        <div class="auth-field">
+          <label for="email" class="input-label">Email Address</label>
+          <ion-icon name="mail-outline"></ion-icon>
+          <input type="email" id="email" class="input-field" placeholder="you@example.com" required />
+        </div>
+        <div class="auth-field">
+          <label for="password" class="input-label">Password</label>
+          <ion-icon name="lock-closed-outline"></ion-icon>
+          <input type="password" id="password" class="input-field" placeholder="Min. 8 characters" required minlength="8" />
+        </div>
+        <div class="auth-field">
+          <label for="confirm-password" class="input-label">Confirm Password</label>
+          <ion-icon name="shield-checkmark-outline"></ion-icon>
+          <input type="password" id="confirm-password" class="input-field" placeholder="Repeat password" required minlength="8" />
+        </div>
+        <div class="auth-row">
+          <label><input type="checkbox" id="terms" required /> I agree to the Terms &amp; Privacy Policy</label>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Create Account <ion-icon name="person-add-outline"></ion-icon></button>
+      </form>
+      <div class="auth-divider">OR</div>
+      <p class="auth-switch">Already have an account? <a href="login.html">Login</a></p>
+    </div>
+  </main>
+  <script type="module" src="js/auth.js" defer></script>
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</body>
+</html>

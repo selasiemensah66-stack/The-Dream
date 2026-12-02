@@ -1,0 +1,20 @@
+import { CONFIG } from './config.js';
+
+export const apiRequest = async (endpoint, method = 'GET', data = null, customHeaders = {}) => {
+  const headers = { 
+    'Content-Type': 'application/json',
+    ...customHeaders 
+  };
+  
+  const token = localStorage.getItem('token');
+  if (token) headers['Authorization'] = `Bearer ${token}`;
+
+  const config = { method, headers };
+  if (data) config.body = JSON.stringify(data);
+
+  const response = await fetch(`${CONFIG.API_BASE_URL}${endpoint}`, config);
+  const result = await response.json();
+  
+  if (!response.ok) throw new Error(result.message || 'Request failed');
+  return result;
+};
