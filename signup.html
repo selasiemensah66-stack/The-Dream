@@ -49,6 +49,49 @@
       <div class="auth-divider">OR</div>
       <p class="auth-switch">Already have an account? <a href="login.html">Login</a></p>
     </div>
+
+
+<!-- EMAIL VERIFICATION MODAL -->
+<div class="verification-modal" id="verification-modal" aria-hidden="true">
+  <div class="verification-card">
+    <div class="verification-icon">
+      <ion-icon name="mail-open-outline"></ion-icon>
+    </div>
+
+    <h2>Verify Your Email</h2>
+
+    <p>
+      We've sent a verification code to:
+      <strong id="verification-email"></strong>
+    </p>
+
+    <p>Enter the code below to activate your account.</p>
+
+    <form id="verification-form">
+      <input
+        type="text"
+        id="verification-code"
+        placeholder="Enter verification code"
+        maxlength="6"
+        inputmode="numeric"
+        autocomplete="one-time-code"
+        pattern="[0-9]{6}"
+        required
+      />
+
+      <button type="submit" class="btn btn-primary btn-block">
+        Verify Email
+      </button>
+    </form>
+
+    <p id="verification-message" class="verification-message"></p>
+
+    <button type="button" id="resend-code" class="resend-code">
+      Resend verification code
+    </button>
+  </div>
+</div>
+
   </main>
   <script type="module" src="js/auth.js" defer></script>
   <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
