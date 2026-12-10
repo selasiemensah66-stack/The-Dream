@@ -1,3 +1,4 @@
+
 import { apiRequest } from './api.js';
 
 const messageBox = document.getElementById('auth-message');
@@ -10,13 +11,33 @@ const showMessage = (text, type = 'error') => {
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
-  
+
   const file = document.getElementById('image').files[0];
-  if (!file) return showMessage('Please upload an image.');
+
+  if (!file) {
+    return showMessage('Please upload an image.');
+  }
 
   try {
-    // NOTE: For now, we send a placeholder string.
-    // In the S3 phase, we will upload the file and send the real S3 key here.
+    // Upload image to backend
+    showMessage('Uploading image...', 'success');
+
+    const formData = new FormData();
+    formData.append('image', file);
+
+    const uploadResult = await apiRequest(
+      '/properties/image',
+      'POST',
+      formData
+    );
+
+    if (!uploadResult.imageKey) {
+      throw new Error('Image upload did not return an image key.');
+    }
+
+    // Create property with the actual S3 image key
+    showMessage('Image uploaded. Publishing property...', 'success');
+
     const payload = {
       title: document.getElementById('title').value,
       price: Number(document.getElementById('price').value),
@@ -24,13 +45,19 @@ form.addEventListener('submit', async (e) => {
       beds: Number(document.getElementById('beds').value),
       baths: Number(document.getElementById('baths').value),
       sqft: Number(document.getElementById('sqft').value),
-      imageKey: 'placeholder-to-be-replaced-by-s3.jpg' 
+      imageKey: uploadResult.imageKey
     };
 
     await apiRequest('/properties', 'POST', payload);
-    showMessage('Property published!', 'success');
-    setTimeout(() => window.location.href = 'index.html', 1500);
+
+    showMessage('Property published successfully!', 'success');
+
+    setTimeout(() => {
+      window.location.href = 'index.html';
+    }, 1500);
+
   } catch (err) {
-    showMessage(err.message || 'Failed to publish.');
+    console.error('Property publishing error:', err);
+    showMessage(err.message || 'Failed to publish property.');
   }
 });
