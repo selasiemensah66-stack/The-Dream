@@ -4,6 +4,6 @@ const isProduction = window.location.hostname !== 'localhost' &&
 
 export const CONFIG = {
   API_BASE_URL: isProduction
-    ? 'https://th-a78b73a1684c429b8fbe8678eb78102d.ecs.us-east-1.on.aws/api'
+    ? 'https://th-c8700ea1952849d09813f8011a8cb98f.ecs.us-east-1.on.aws/api'
     : 'http://localhost:5000/api'
-};
+}; 
